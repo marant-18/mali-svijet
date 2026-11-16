@@ -1,0 +1,21 @@
+.ms-back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 1000;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dec5b8;
+  border-radius: 50%;
+  background: #fff9f5;
+  color: #79563f;
+  box-shadow: 0 5px 20px rgba(112, 75, 54, .13);
+  font-size: 25px;
+  cursor: pointer;
+}
+.ms-back-to-top:hover { background: #f3e4da; }
+.ms-back-to-top:focus-visible { outline: 3px solid #b98c7c; outline-offset: 3px; }
+@media (max-width: 600px) { .ms-back-to-top { right: 14px; bottom: 14px; } }
+@media (prefers-reduced-motion: reduce) { .ms-back-to-top { scroll-behavior: auto; } }

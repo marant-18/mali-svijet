@@ -1,0 +1,8 @@
+
+.wp-image-card {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  background-color: #fffaf7;
+}

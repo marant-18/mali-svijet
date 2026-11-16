@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Nunito+Sans:wght@300;400;500;600;700&display=swap');
+
+.ms-footer {
+  background: linear-gradient(145deg, #f8f0e9 0%, #f3e4da 100%);
+  color: #79563f;
+  font-family: 'Nunito Sans', sans-serif;
+  border-top: 1px solid #ead6c8;
+}
+
+.ms-footer-inner {
+  padding-top: 58px;
+  padding-bottom: 22px;
+}
+
+.ms-footer-brand {
+  text-align: center;
+  margin-bottom: 23px;
+}
+
+.ms-footer-logo {
+  font-family: 'Allura', cursive;
+  font-size: clamp(48px, 6vw, 66px);
+  line-height: 1.15;
+  color: #754832;
+}
+
+.ms-footer-brand p {
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  margin: 4px 0 0;
+}
+
+.ms-footer-social {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 17px;
+  margin-bottom: 28px;
+}
+
+.ms-footer-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  border: 1px solid #dec5b8;
+  border-radius: 50%;
+  color: #9b7060;
+  background: rgba(255, 253, 251, 0.55);
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.ms-footer-social a:hover,
+.ms-footer-social a:focus-visible {
+  background: #fffaf6;
+  color: #754832;
+  transform: translateY(-2px);
+}
+
+.ms-footer-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 28px;
+  row-gap: 12px;
+  padding-bottom: 30px;
+  text-align: center;
+}
+
+.ms-footer-info a,
+.ms-footer-info .ms-footer-pending {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #806b60;
+  text-decoration: none;
+}
+
+.ms-footer-info a:hover,
+.ms-footer-info a:focus-visible {
+  color: #a46e5a;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ms-footer-pending {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.ms-footer-bottom {
+  padding-top: 20px;
+  border-top: 1px solid rgba(185, 140, 124, 0.28);
+  text-align: center;
+  font-size: 12px;
+  color: #967c70;
+}
+
+@media (max-width: 600px) {
+  .ms-footer-inner { padding-top: 45px; }
+  .ms-footer-info { column-gap: 18px; }
+  .ms-footer-info a,
+  .ms-footer-info .ms-footer-pending { font-size: 13px; }
+}

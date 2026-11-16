@@ -1,0 +1,740 @@
+/* MALI SVIJET — uredena verzija postojeceg Home.css. */
+/* Pravila su zadrzana u izvornom redoslijedu radi istog izgleda. */
+
+@import url("https://fonts.googleapis.com/css2?family=Allura&family=Jost:wght@300;400&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;500;600&display=swap");
+.home-page {
+  background: #fffdfb;
+  color: #79563f;
+}
+.home-page .home-label,
+.home-section-heading > p {
+  color: #b58d78;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-family: Arial, sans-serif;
+  margin-bottom: 18px;
+}
+.home-page h1,
+.home-page h2,
+.home-page h3 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+}
+.home-welcome h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  margin-bottom: 25px;
+}
+.home-intro {
+  max-width: 650px;
+  margin: 0 auto 30px;
+  font-size: 17px;
+  line-height: 1.9;
+  color: #806c5d;
+}
+.home-btn {
+  display: inline-block;
+  padding: 14px 30px;
+  background: #b88f7c;
+  color: white;
+  border-radius: 30px;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  transition: 0.3s;
+}
+.home-btn:hover {
+  background: #94705f;
+  color: white;
+  transform: translateY(-2px);
+}
+.home-section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+.home-section-heading h2 {
+  font-size: 38px;
+}
+.home-category-card {
+  background: #f8eee7;
+  padding: 55px 35px;
+  text-align: center;
+  border-radius: 18px;
+  height: 100%;
+}
+.home-category-card.premium {
+  background: #f1e5dc;
+}
+.home-category-icon {
+  font-size: 48px;
+  color: #b88f7c;
+  margin-bottom: 15px;
+}
+.home-category-card h3 {
+  font-size: 28px;
+  margin-bottom: 18px;
+}
+.home-category-card p {
+  font-family: Arial, sans-serif;
+  color: #806c5d;
+  line-height: 1.8;
+  max-width: 350px;
+  margin: 0 auto 25px;
+}
+.home-category-card a {
+  color: #9b6f5c;
+  text-decoration: none;
+  border-bottom: 1px solid #b88f7c;
+  padding-bottom: 5px;
+}
+.home-story p:not(.home-label) {
+  color: #806c5d;
+  line-height: 1.9;
+  font-family: Arial, sans-serif;
+}
+.home-final {
+  text-align: center;
+  background: #f4e5db;
+  padding: 75px 20px;
+}
+.home-final h2 {
+  font-size: 38px;
+  margin-bottom: 20px;
+}
+.home-final p {
+  color: #806c5d;
+  margin-bottom: 25px;
+  font-family: Arial, sans-serif;
+}
+@media (max-width: 768px) {
+  .home-welcome,
+  .home-categories,
+  .home-story,
+  .home-moms {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+  .home-section-heading h2,
+  .home-story h2,
+  .home-final h2 {
+    font-size: 30px;
+  }
+  .home-category-card {
+    padding: 40px 25px;
+  }
+  .home-intro {
+    font-size: 15px;
+  }
+}
+.home-welcome {
+  background: #fbf1e9;
+  padding: 70px 20px;
+  text-align: left;
+}
+.home-hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+}
+.home-hero-text {
+  text-align: center;
+}
+.home-hero-image img {
+  display: block;
+  width: 100%;
+  height: 470px;
+  object-fit: cover;
+}
+@media (max-width: 768px) {
+  .home-hero-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .home-welcome {
+    padding: 45px 15px;
+    text-align: center;
+  }
+  .home-hero-image img {
+    height: 330px;
+  }
+}
+.home-heart-decoration {
+  font-family: Georgia, serif;
+  font-size: 58px;
+  color: #b88f7c;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.home-hero-text .home-btn {
+  display: inline-block;
+  background: #c9927c;
+  color: #ffffff;
+  padding: 16px 35px;
+  border-radius: 40px;
+  text-decoration: none;
+  font-size: 16px;
+  box-shadow: 0 8px 20px rgba(121, 86, 63, 0.12);
+  transition: background 0.3s, transform 0.3s;
+}
+.home-hero-text .home-btn:hover {
+  background: #aa765f;
+  color: #ffffff;
+  transform: translateY(-3px);
+}
+.home-hero-image img {
+  border-radius: 22px;
+  box-shadow: 0 15px 35px rgba(121, 86, 63, 0.10);
+}
+@media (max-width: 768px) {
+  .home-heart-decoration {
+    font-size: 42px;
+  }
+  .home-hero-text .home-brand-title {
+    font-size: 65px;
+  }
+}
+.home-hero-text .home-brand-title {
+  font-family: "Allura", cursive;
+  font-size: clamp(58px, 5.5vw, 82px);
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0;
+  line-height: 1.3;
+  color: #754832;
+  margin-bottom: 10px;
+}
+.home-hero-text .home-tagline {
+  font-family: "Jost", sans-serif;
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 300;
+  letter-spacing: 1.8px;
+  line-height: 1.6;
+  color: #79563f;
+  text-align: center;
+  margin-bottom: 24px;
+}
+.home-hero-text .home-intro {
+  font-family: "Jost", sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  line-height: 1.9;
+  color: #806453;
+  max-width: 460px;
+  text-align: center;
+  margin: 0 auto 30px;
+}
+.home-welcome::before,
+.home-welcome::after {
+  font-family: Georgia, serif;
+  color: #d9b1a8;
+}
+.home-welcome {
+  position: relative;
+  overflow: hidden;
+}
+.home-welcome::before,
+.home-welcome::after {
+  content: "";
+  position: absolute;
+  background-repeat: no-repeat;
+  background-size: contain;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.85;
+}
+.home-welcome::before {
+  top: 0;
+  left: 0;
+  width: 230px;
+  height: 240px;
+  background-image: url("http://localhost:3000/images/grancica-gore.png");
+  background-position: top left;
+}
+.home-welcome::after {
+  bottom: 0;
+  left: 0;
+  width: 340px;
+  height: 240px;
+  background-image: url("http://localhost:3000/images/grancica-dolje.png");
+  background-position: bottom left;
+}
+.home-welcome .container {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 768px) {
+  .home-welcome::before {
+    width: 140px;
+    height: 150px;
+    opacity: 0.55;
+  }
+  .home-welcome::after {
+    width: 210px;
+    height: 150px;
+    opacity: 0.55;
+  }
+}
+.home-heart-divider {
+  width: min(100%, 340px);
+  margin: 0 auto 14px;
+}
+.home-heart-divider svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: #c99384;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.home-categories {
+  background: linear-gradient(
+    145deg,
+    #f0e1d5 0%,
+    #e8d3c3 55%,
+    #f1e4da 100%
+  );
+  padding: 100px 0 110px;
+}
+.home-categories .home-section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+.home-categories .home-section-heading p {
+  font-family: "Jost", sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 3px;
+  color: #a67d69;
+  margin-bottom: 15px;
+}
+.home-categories .home-section-heading h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 3.5vw, 44px);
+  font-weight: 400;
+  color: #754832;
+}
+.home-categories .home-category-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.home-categories .home-category-card.standard {
+  background: #fffbf6;
+}
+.home-categories .home-category-card.premium {
+  background: #f9eee8;
+}
+.home-categories .home-category-icon {
+  font-family: Georgia, serif;
+  color: #c49a88;
+}
+.home-categories .home-category-card h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  color: #754832;
+}
+.home-categories .home-category-card p {
+  font-family: "Jost", sans-serif;
+  font-weight: 300;
+  color: #806453;
+  max-width: 330px;
+}
+.home-categories .home-category-card a {
+  display: inline-block;
+  font-family: "Jost", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  border-radius: 40px;
+  transition: background 0.3s ease,
+    transform 0.3s ease;
+}
+.home-categories .home-category-card.standard a {
+  background: #ead6c8;
+  color: #754832;
+}
+.home-categories .home-category-card.premium a {
+  background: #c9927c;
+  color: white;
+}
+.home-categories .home-category-card a:hover {
+  transform: translateY(-2px);
+}
+.home-categories .home-category-card.standard a:hover {
+  background: #dfc2b0;
+}
+.home-categories .home-category-card.premium a:hover {
+  background: #ae7964;
+}
+@media (max-width: 768px) {
+  .home-categories {
+    padding: 65px 0 75px;
+  }
+  .home-categories .home-section-heading {
+    margin-bottom: 35px;
+  }
+}
+.home-categories .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.home-categories .row > .col-md-6 {
+  flex: 0 0 50%;
+  width: 50%;
+  max-width: 50%;
+}
+.home-categories .home-category-card.standard,
+.home-categories .home-category-card.premium {
+  background: #fffbf6;
+}
+.home-categories .home-category-card {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #d8b9a7;
+}
+.home-categories .home-category-card::before {
+  content: "";
+  position: absolute;
+  border: 1px solid #e8d5c8;
+  pointer-events: none;
+}
+.home-categories .home-category-card > * {
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 768px) {
+  .home-categories .home-category-card::before {
+    inset: 7px;
+    border-radius: 18px;
+  }
+}
+.home-categories .home-category-card {
+  box-shadow: 0 12px 30px rgba(112, 75, 54, 0.07),
+    0 25px 55px rgba(112, 75, 54, 0.08);
+}
+.home-categories .home-category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px rgba(112, 75, 54, 0.10),
+    0 30px 65px rgba(112, 75, 54, 0.08);
+}
+.home-categories .home-category-card {
+  min-height: 255px;
+  height: 100%;
+  padding: 30px 35px;
+  border-radius: 32px;
+}
+.home-categories .home-category-card::before {
+  inset: 8px;
+  border-radius: 25px;
+}
+.home-categories .home-category-icon {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+.home-categories .home-category-card h3 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+.home-categories .home-category-card p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+.home-categories .home-category-card a {
+  padding: 10px 22px;
+  font-size: 13px;
+}
+@media (max-width: 768px) {
+  .home-categories .home-category-card {
+    min-height: 245px;
+    padding: 30px 25px;
+  }
+}
+.home-categories .row {
+  justify-content: center;
+  column-gap: 36px;
+  row-gap: 24px;
+}
+@media (min-width: 768px) {
+  .home-categories .row > .col-md-6 {
+    flex: 0 0 calc(50% - 18px);
+    width: calc(50% - 18px);
+    max-width: calc(50% - 18px);
+  }
+}
+@media (max-width: 767px) {
+  .home-categories .row {
+    column-gap: 0;
+  }
+  .home-categories .row > .col-md-6 {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+.home-story {
+  position: relative;
+  padding: 100px 20px;
+  background: linear-gradient(
+    135deg,
+    #fffaf6 0%,
+    #f7ebe3 55%,
+    #fff9f4 100%
+  );
+  text-align: center;
+  overflow: hidden;
+}
+.home-story-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.home-story .home-label {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #b58c7d;
+  margin-bottom: 20px;
+}
+.home-story h2 {
+  font-size: 42px;
+  line-height: 1.3;
+  color: #805b4f;
+  margin-bottom: 28px;
+}
+.home-story-content > p:not(.home-label) {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #806f66;
+  margin-bottom: 16px;
+}
+.home-story .home-btn {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 14px 34px;
+  background: #b98c7c;
+  color: #fffaf6;
+  border: 1px solid #b98c7c;
+  border-radius: 30px;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+.home-story .home-btn:hover {
+  background: #9e7162;
+  border-color: #9e7162;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+.home-story::before,
+.home-story::after {
+  content: "✿";
+  position: absolute;
+  font-size: 110px;
+  font-family: Georgia, serif;
+  color: rgba(185, 140, 124, 0.12);
+  pointer-events: none;
+}
+.home-story::before {
+  top: 35px;
+  left: 7%;
+  transform: rotate(-20deg);
+}
+.home-story::after {
+  right: 7%;
+  bottom: 30px;
+  transform: rotate(20deg);
+}
+@media (max-width: 768px) {
+  .home-story {
+    padding: 70px 20px;
+  }
+  .home-story h2 {
+    font-size: 32px;
+  }
+  .home-story-content > p:not(.home-label) {
+    font-size: 15px;
+  }
+  .home-story::before,
+  .home-story::after {
+    font-size: 65px;
+  }
+}
+.home-moms {
+  background: #f8f0e9;
+  padding: 100px 20px;
+  text-align: center;
+}
+.home-moms .home-section-heading {
+  margin-bottom: 28px;
+}
+.home-moms .home-section-heading > p {
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  color: #ad8574;
+  margin-bottom: 18px;
+}
+.home-moms .home-section-heading h2 {
+  font-family: "Nunito Sans", sans-serif;
+  font-size: clamp(30px, 3.5vw, 43px);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.8px;
+  color: #754f40;
+}
+.home-moms > .container > p {
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.9;
+  color: #806b60;
+  max-width: 610px;
+  margin: 0 auto 32px;
+}
+.home-moms .home-btn {
+  font-family: "Nunito Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 32px;
+  background: #b98c7c;
+  color: #ffffff;
+  border-radius: 30px;
+  text-decoration: none;
+}
+.home-moms .home-btn:hover {
+  background: #9e7162;
+  color: #ffffff;
+}
+@media (max-width: 768px) {
+  .home-moms {
+    padding: 70px 20px;
+  }
+  .home-moms .home-section-heading h2 {
+    font-size: 31px;
+  }
+  .home-moms > .container > p {
+    font-size: 15px;
+  }
+}
+.home-story .home-label {
+  font-family: "Nunito Sans", sans-serif;
+  font-weight: 600;
+}
+.home-story h2 {
+  font-family: "Nunito Sans", sans-serif;
+  font-weight: 300;
+  letter-spacing: -0.8px;
+}
+.home-story-content > p:not(.home-label) {
+  font-family: "Nunito Sans", sans-serif;
+  font-weight: 400;
+}
+.home-story .home-btn {
+  font-family: "Nunito Sans", sans-serif;
+  font-weight: 500;
+}
+/* ZAVRŠNA SEKCIJA – FONT I CVJETIĆI */
+
+.home-final {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.home-final h2 {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 300;
+  letter-spacing: -0.8px;
+}
+
+.home-final p {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 400;
+}
+
+.home-final .home-btn {
+  font-family: 'Nunito Sans', sans-serif;
+  font-weight: 500;
+}
+
+/* Nježni cvjetići u pozadini */
+
+.home-final::before,
+.home-final::after {
+  content: "✿";
+  position: absolute;
+  font-family: Georgia, serif;
+  font-size: 100px;
+  color: rgba(185, 140, 124, 0.15);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.home-final::before {
+  top: 20px;
+  left: 8%;
+  transform: rotate(-20deg);
+}
+
+.home-final::after {
+  right: 8%;
+  bottom: 15px;
+  transform: rotate(20deg);
+}
+
+@media (max-width: 768px) {
+  .home-final::before,
+  .home-final::after {
+    font-size: 60px;
+  }
+}
+/* ZA MAME – SAMO NJEŽNA SRCA */
+
+.home-moms {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.home-moms::before,
+.home-moms::after {
+  content: "♡";
+  position: absolute;
+  font-family: Georgia, serif;
+  font-size: 110px;
+  line-height: 1;
+  color: rgba(185, 140, 124, 0.14);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.home-moms::before {
+  top: 25px;
+  left: 8%;
+  transform: rotate(-18deg);
+}
+
+.home-moms::after {
+  right: 8%;
+  bottom: 20px;
+  transform: rotate(18deg);
+}
+
+@media (max-width: 768px) {
+  .home-moms::before,
+  .home-moms::after {
+    font-size: 65px;
+  }
+}

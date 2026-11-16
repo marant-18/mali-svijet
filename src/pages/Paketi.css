@@ -1,0 +1,134 @@
+
+/* Naslov i uvod */
+
+.paketi-naslov {
+  font-family: Georgia, serif;
+  color: #79563f;
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.paketi-uvod {
+  color: #806d61;
+  text-align: center;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+/* Pitanja iznad gumba */
+
+.paketi-pitanje {
+  font-family: Georgia, serif;
+  color: #79563f;
+  font-size: 1.4rem;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Gumbi za odabir paketa */
+
+.paketi-filter-btn {
+  border: 1px solid #c9ab9b;
+  background-color: transparent;
+  color: #79563f;
+  border-radius: 30px;
+  padding: 11px 24px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(121, 86, 63, 0.12);
+  transition: all 0.25s ease;
+}
+
+.paketi-filter-btn:hover {
+  background-color: #f1e4dc;
+  border-color: #b88f7c;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(121, 86, 63, 0.18);
+}
+
+.paketi-filter-btn.aktivan {
+  background-color: #b88f7c;
+  border-color: #b88f7c;
+  color: white;
+  box-shadow: 0 4px 12px rgba(121, 86, 63, 0.22);
+}
+
+
+/* KARTICE POKLON-PAKETA */
+
+.paketi-grid {
+  row-gap: 32px;
+}
+
+.paket-card {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #eaded7;
+  border-radius: 20px;
+  background-color: #fffaf7;
+  box-shadow: 0 6px 20px rgba(121, 86, 63, 0.1);
+  transition: transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.paket-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(121, 86, 63, 0.16);
+}
+
+
+.paket-card .wp-image-card {
+  display: block;
+  width: 100%;
+  height: 280px;
+  object-fit: contain;
+  background-color: #fffaf7;
+}
+
+
+.paket-card .card-body {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+}
+
+.paket-card h2 {
+  color: #79563f;
+  font-family: Georgia, serif;
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+
+.paket-card .card-body p {
+  color: #806d61;
+  line-height: 1.7;
+}
+
+.paket-card .fw-bold {
+  color: #79563f;
+  font-size: 1.15rem;
+}
+
+.paket-card .btn {
+  align-self: flex-start;
+  margin-top: auto !important;
+  padding: 10px 24px;
+  border: 1px solid #c9ab9b;
+  border-radius: 30px;
+  background-color: #f1e4dc;
+  color: #79563f;
+  box-shadow: 0 3px 10px rgba(121, 86, 63, 0.1);
+}
+
+.paket-card .btn:hover {
+  background-color: #b88f7c;
+  border-color: #b88f7c;
+  color: white;
+}
+
+@media (max-width: 767px) {
+  .paket-card .wp-image-card {
+    height: 210px;
+  }
+}

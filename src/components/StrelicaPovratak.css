@@ -1,0 +1,30 @@
+
+.strelica-povratak {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  margin-bottom: 24px;
+  border: 1px solid #e5d2c6;
+  border-radius: 50%;
+  background-color: #fffaf7;
+  color: #79563f;
+  font-size: 25px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(121, 86, 63, 0.1);
+  transition: all 0.25s ease;
+}
+
+.strelica-povratak:hover {
+  background-color: #f1e4dc;
+  border-color: #b88f7c;
+  transform: translateX(-3px);
+  box-shadow: 0 6px 16px rgba(121, 86, 63, 0.16);
+}
+
+.strelica-povratak:focus-visible {
+  outline: 2px solid #79563f;
+  outline-offset: 3px;
+}

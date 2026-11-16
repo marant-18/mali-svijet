@@ -1,0 +1,374 @@
+
+/* =================================
+   MALI SVIJET - SWIPER PAKETA
+   ================================= */
+
+/* CIJELA SEKCIJA */
+
+.swiper-paketi-sekcija {
+  background:
+    radial-gradient(
+      circle at 5% 20%,
+      rgba(190, 195, 166, 0.14),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 95% 80%,
+      rgba(232, 194, 187, 0.18),
+      transparent 30%
+    ),
+    #fbf5ef;
+
+  padding: 85px 0;
+  overflow: hidden;
+}
+
+/* NASLOV I UVOD */
+
+.swiper-paketi-uvod {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.swiper-paketi-uvod h2 {
+  font-family: Georgia, serif;
+  color: #79563f;
+  font-size: clamp(28px, 3vw, 39px);
+  font-weight: 400;
+  margin-bottom: 4px;
+}
+
+.swiper-paketi-opis {
+  max-width: 590px;
+  margin: 0 auto;
+  color: #786b61;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* SRCE ISPOD NASLOVA */
+
+.swiper-paketi-srce {
+  width: 190px;
+  margin: 0 auto 12px;
+}
+
+.swiper-paketi-srce svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.swiper-paketi-srce path {
+  fill: none;
+  stroke: #b8a48b;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* SWIPER */
+
+.swiper-paketi {
+  padding: 12px 52px 58px;
+}
+
+.swiper-paketi .swiper-slide {
+  height: auto;
+}
+
+/* KARTICE */
+
+.swiper-paket-kartica {
+  height: 100%;
+  background-color: #fffdfa;
+  border: 1px solid #e9e4d9;
+  border-radius: 22px;
+  overflow: hidden;
+
+  box-shadow:
+    0 8px 25px rgba(105, 87, 70, 0.07);
+
+  display: flex;
+  flex-direction: column;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.swiper-paket-kartica:hover {
+  transform: translateY(-4px);
+  border-color: #d7d5bf;
+
+  box-shadow:
+    0 12px 28px rgba(105, 87, 70, 0.12);
+}
+
+/* VELIKE FOTOGRAFIJE */
+
+.swiper-paket-slika-link {
+  display: block;
+  height: 290px;
+  overflow: hidden;
+  background-color: #f4eee6;
+}
+
+.swiper-paket-slika {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+
+  transition: transform 0.4s ease;
+}
+
+.swiper-paket-slika-link:hover
+.swiper-paket-slika {
+  transform: scale(1.045);
+}
+
+.swiper-paket-bez-slike {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 65px;
+  color: #c8ad9f;
+}
+
+/* SADRŽAJ KARTICE */
+
+.swiper-paket-sadrzaj {
+  padding: 24px 20px 28px;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.swiper-paket-mala-oznaka {
+  color: #a6ad8b;
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.swiper-paket-sadrzaj h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  color: #79563f;
+  line-height: 1.35;
+  margin-bottom: 12px;
+}
+
+.swiper-paket-cijena {
+  color: #9c8572;
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* GUMB NA KARTICI */
+
+.swiper-paket-gumb {
+  display: inline-block;
+  margin-top: auto;
+  padding: 11px 24px;
+
+  border: 1px solid #b5b99a;
+  border-radius: 30px;
+
+  background-color: #f4f4ec;
+  color: #6e7455;
+
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.swiper-paket-gumb:hover {
+  background-color: #89916e;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* OKRUGLE STRELICE */
+
+.swiper-paketi .swiper-button-next,
+.swiper-paketi .swiper-button-prev {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+
+  background-color: #fffdfa;
+  border: 1px solid #d8d8c5;
+
+  color: #87906e;
+
+  box-shadow:
+    0 3px 12px rgba(105, 87, 70, 0.08);
+
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.swiper-paketi .swiper-button-next:hover,
+.swiper-paketi .swiper-button-prev:hover {
+  background-color: #89916e;
+  color: #fff;
+}
+
+.swiper-paketi .swiper-button-next::after,
+.swiper-paketi .swiper-button-prev::after {
+  font-size: 15px;
+  font-weight: bold;
+}
+
+/* TOČKICE ISPOD KARTICA */
+
+.swiper-paketi .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background-color: #b8bba4;
+  opacity: 0.5;
+}
+
+.swiper-paketi
+.swiper-pagination-bullet-active {
+  width: 22px;
+  border-radius: 10px;
+  background-color: #89916e;
+  opacity: 1;
+}
+
+/* GUMB ZA SVE PAKETE */
+
+.swiper-paketi-svi {
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+  .swiper-paketi {
+    padding-left: 42px;
+    padding-right: 42px;
+  }
+
+  .swiper-paket-slika-link {
+    height: 260px;
+  }
+}
+
+/* MOBITEL */
+
+@media (max-width: 575px) {
+  .swiper-paketi-sekcija {
+    padding: 55px 0;
+  }
+
+  .swiper-paketi {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .swiper-paket-slika-link {
+    height: 250px;
+  }
+
+  .swiper-paket-sadrzaj h3 {
+    font-size: 21px;
+  }
+
+  .swiper-paketi .swiper-button-next,
+  .swiper-paketi .swiper-button-prev {
+    width: 34px;
+    height: 34px;
+  }
+
+  .swiper-paketi .swiper-button-next::after,
+  .swiper-paketi .swiper-button-prev::after {
+    font-size: 13px;
+  }
+}
+
+/* =================================
+   MALI SVIJET - SRCE NA FOTOGRAFIJI
+   ================================= */
+
+.swiper-paket-slika-link {
+  position: relative;
+}
+
+/* Nježno srce u gornjem desnom kutu */
+
+.swiper-paket-slika-link::after {
+  content: "♡";
+
+  position: absolute;
+  top: 16px;
+  right: 16px;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background-color: rgba(255, 253, 250, 0.92);
+  color: #b88f7c;
+
+  font-size: 29px;
+  line-height: 1;
+
+  box-shadow: 0 3px 12px rgba(121, 86, 63, 0.1);
+
+  opacity: 0;
+  transform: translateY(-6px) scale(0.9);
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+
+  pointer-events: none;
+}
+
+/* Srce se pojavljuje na prelazak mišem */
+
+.swiper-paket-kartica:hover
+.swiper-paket-slika-link::after,
+.swiper-paket-slika-link:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Na uređajima bez miša srce je stalno vidljivo */
+
+@media (hover: none) {
+  .swiper-paket-slika-link::after {
+    opacity: 0.85;
+    transform: none;
+  }
+}
+
+/* Poštujemo postavke smanjene animacije */
+
+@media (prefers-reduced-motion: reduce) {
+  .swiper-paket-slika-link::after {
+    transition: none;
+  }
+}

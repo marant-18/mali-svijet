@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Jost:wght@300;400&display=swap');
+/* MALI SVIJET - NAVIGACIJA */
+
+.main-header {
+  background: #fffaf6;
+  border-bottom: 1px solid #eddfd6;
+  position: relative;
+  z-index: 100;
+}
+
+.ms-navbar {
+  padding: 20px 0;
+}
+
+.ms-navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+/* LOGO */
+
+.ms-brand {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.ms-brand-name {
+  font-family: Georgia, serif;
+  font-size: 29px;
+  font-style: italic;
+  color: #79563f;
+  line-height: 1.2;
+}
+
+.ms-brand-subtitle {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #a88a78;
+  margin-top: 5px;
+}
+
+/* POVEZNICE */
+
+.ms-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 30px;
+}
+
+.ms-nav-links a {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #79563f;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.ms-nav-links a:hover {
+  color: #c58f79;
+}
+
+.ms-nav-links a.active {
+  color: #b88f7c;
+}
+
+/* KOŠARICA */
+
+.ms-nav-links .ms-cart-link {
+  background: #f4e5db;
+  padding: 12px 20px;
+  border-radius: 30px;
+}
+
+.ms-nav-links .ms-cart-link:hover {
+  background: #ead1c3;
+  color: #79563f;
+}
+
+/* GUMB ZA MOBITEL */
+
+.ms-menu-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 27px;
+  color: #79563f;
+  cursor: pointer;
+}
+
+/* MANJI EKRANI */
+
+@media (max-width: 991px) {
+  .ms-navbar {
+    padding: 16px 0;
+  }
+
+  .ms-brand-name {
+    font-size: 25px;
+  }
+
+  .ms-menu-toggle {
+    display: block;
+  }
+
+  .ms-nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #fffaf6;
+    padding: 24px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    box-shadow: 0 12px 20px rgba(121, 86, 63, 0.08);
+  }
+
+  .ms-nav-links.ms-nav-open {
+    display: flex;
+  }
+
+  .ms-nav-links a {
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .ms-nav-links .ms-cart-link {
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .ms-brand-subtitle {
+    font-size: 9px;
+    letter-spacing: 0;
+  }
+
+  .ms-brand-name {
+    font-size: 23px;
+  }
+}
+/* RUKOPISNI LOGO MALI SVIJET */
+
+.ms-brand-name {
+  font-family: 'Allura', cursive;
+  font-size: 43px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: #8c6255;
+  text-transform: none;
+}
+
+/* PODNASLOV ISPOD LOGA */
+
+.ms-brand-subtitle {
+  font-family: 'Jost', sans-serif;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: #a78b7e;
+}
+
+/* MANJI LOGO NA MOBITELU */
+
+@media (max-width: 768px) {
+  .ms-brand-name {
+    font-size: 36px;
+  }
+}
+
+/* ISTAKNUTIJI RUKOPISNI LOGO */
+
+.ms-brand-name {
+  display: block;
+  font-family: 'Allura', cursive;
+  font-size: 54px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #865746;
+  text-transform: none;
+  text-shadow: 0 2px 8px rgba(134, 87, 70, 0.10);
+}
+
+@media (max-width: 768px) {
+  .ms-brand-name {
+    font-size: 43px;
+  }
+}
+
+/* BROJ POKLONA U KOŠARICI */
+
+.ms-nav-links .ms-cart-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.ms-cart-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  background-color: #b88f7c;
+  color: #ffffff;
+  border-radius: 50px;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+}
