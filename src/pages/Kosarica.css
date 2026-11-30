@@ -1,4 +1,3 @@
-
 .kosarica-naslov {
   font-family: Georgia, serif;
   color: #79563f;
@@ -82,20 +81,63 @@
   color: #806d61;
 }
 
+/* Glavni gumb */
+
 .kosarica-gumb {
   display: inline-block;
   margin-top: 16px;
   padding: 12px 26px;
   background: #b88f7c;
   color: white;
+  border: 1px solid transparent;
   border-radius: 30px;
   text-decoration: none;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
 }
 
-.kosarica-gumb:hover {
+.kosarica-gumb:hover:not(:disabled) {
   background: #79563f;
   color: white;
 }
+
+.kosarica-gumb:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Gumb za povratak na košaricu */
+
+.kosarica-gumb-natrag {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 26px;
+  background: #f5e6df;
+  color: #79563f;
+  border: 1px solid #d8bfb1;
+  border-radius: 30px;
+  text-decoration: none;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.kosarica-gumb-natrag:hover {
+  background: #ead6c8;
+  color: #79563f;
+  border-color: #b88f7c;
+}
+
+.kosarica-gumb:focus-visible,
+.kosarica-gumb-natrag:focus-visible {
+  outline: 2px solid #79563f;
+  outline-offset: 3px;
+}
+
+/* Prilagodba mobilnim uređajima */
 
 @media (max-width: 600px) {
   .kosarica-stavka {
@@ -110,4 +152,31 @@
   .kosarica-ukupno {
     justify-content: space-between;
   }
+
+  .kosarica-gumb,
+  .kosarica-gumb-natrag {
+    max-width: 100%;
+    text-align: center;
+  }
+}
+.kosarica-gumb-natrag {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 26px;
+  background: #f5e6df;
+  color: #79563f;
+  border: 1px solid #d8bfb1;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.kosarica-gumb-natrag:hover:not(:disabled) {
+  background: #ead6c8;
+  color: #79563f;
+}
+
+.kosarica-gumb-natrag:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

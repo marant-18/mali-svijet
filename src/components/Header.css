@@ -1,9 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Allura&family=Jost:wght@300;400&display=swap');
-/* MALI SVIJET - NAVIGACIJA */
+@import url('https://fonts.googleapis.com/css2?family=Allura&family=Jost:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   MALI SVIJET - AKVARELNI HEADER
+======================================== */
 
 .main-header {
-  background: #fffaf6;
-  border-bottom: 1px solid #eddfd6;
+  --ms-header-text: #634332;
+  --ms-header-accent: #79563f;
+  --ms-header-light: #f5e6da;
+  --ms-header-white: #fffcf8;
+  --ms-header-border: #947663;
+
+  background-color: #fbf5ef;
+ background-image: url("../../public/images/pozadina-swiper.png");
+    
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  border-bottom: 1px solid #d8bba7;
   position: relative;
   z-index: 100;
 }
@@ -19,95 +35,325 @@
   gap: 30px;
 }
 
-/* LOGO */
+/* ========================================
+   LOGOTIP
+======================================== */
 
 .ms-brand {
   display: flex;
   flex-direction: column;
   text-decoration: none;
   flex-shrink: 0;
+  border-radius: 6px;
 }
 
 .ms-brand-name {
-  font-family: Georgia, serif;
-  font-size: 29px;
+  display: block;
+  font-family: 'Allura', cursive;
+  font-size: 54px;
+  font-weight: 400;
   font-style: italic;
-  color: #79563f;
-  line-height: 1.2;
+  line-height: 1;
+  letter-spacing: 0;
+  color: #79513d;
+  text-transform: none;
 }
 
 .ms-brand-subtitle {
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  letter-spacing: 1px;
-  color: #a88a78;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  line-height: 1.5;
+  color: var(--ms-header-text);
   margin-top: 5px;
 }
 
-/* POVEZNICE */
+/* ========================================
+   GLAVNA NAVIGACIJA
+======================================== */
 
 .ms-nav-links {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 30px;
+  gap: 24px;
+}
+
+.ms-nav-links a,
+.ms-nav-links button {
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ms-header-text);
 }
 
 .ms-nav-links a {
-  font-family: Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 400;
-  color: #79563f;
   text-decoration: none;
+}
+
+.ms-nav-links > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 0;
   white-space: nowrap;
-  transition: color 0.2s;
+  border-radius: 4px;
 }
 
-.ms-nav-links a:hover {
-  color: #c58f79;
+.ms-nav-links > a:hover {
+  color: var(--ms-header-text);
+  text-decoration: underline;
+  text-underline-offset: 6px;
 }
 
-.ms-nav-links a.active {
-  color: #b88f7c;
+.ms-nav-links > a.active {
+  color: var(--ms-header-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
 }
 
-/* KOŠARICA */
+/* ========================================
+   IKONE
+======================================== */
+
+.ms-nav-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* ========================================
+   KOŠARICA
+======================================== */
 
 .ms-nav-links .ms-cart-link {
-  background: #f4e5db;
-  padding: 12px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 4px;
+  background: transparent;
+  color: var(--ms-header-text);
+}
+
+.ms-cart-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 25px;
+  height: 25px;
+  padding: 0 7px;
+  background-color: var(--ms-header-accent);
+  color: #ffffff;
+  border-radius: 20px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ========================================
+   KORISNIČKI IZBORNIK
+======================================== */
+
+.ms-account {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ms-account-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 46px;
+  padding: 10px 17px;
+
+  background-color: rgba(255, 252, 248, 0.75);
+  border: 1px solid var(--ms-header-accent);
   border-radius: 30px;
+
+  color: var(--ms-header-text);
+  cursor: pointer;
+  white-space: nowrap;
+
+  transition: background-color 0.2s ease;
 }
 
-.ms-nav-links .ms-cart-link:hover {
-  background: #ead1c3;
-  color: #79563f;
+.ms-nav-links .ms-account-toggle {
+  font-weight: 600;
 }
 
-/* GUMB ZA MOBITEL */
+.ms-account-toggle:hover,
+.ms-account-toggle.ms-account-open {
+  background-color: var(--ms-header-light);
+}
 
-.ms-menu-toggle {
+.ms-account-chevron {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.ms-account-chevron .ms-nav-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.ms-account-open .ms-account-chevron {
+  transform: rotate(180deg);
+}
+
+/* ========================================
+   PADAJUĆI IZBORNIK
+======================================== */
+
+.ms-account-dropdown {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+
+  min-width: 240px;
+  padding: 12px;
+
+  background-color: var(--ms-header-white);
+  border: 1px solid var(--ms-header-border);
+  border-radius: 18px;
+
+  box-shadow: 0 12px 30px rgba(99, 67, 50, 0.13);
+
+  z-index: 110;
+}
+
+.ms-account-dropdown[hidden] {
   display: none;
+}
+
+.ms-dropdown-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 12px 10px 15px;
+  margin-bottom: 6px;
+
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ms-header-text);
+
+  border-bottom: 1px solid #d8bba7;
+}
+
+.ms-dropdown-heading > span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.ms-nav-links .ms-dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+
   background: transparent;
   border: none;
-  font-size: 27px;
-  color: #79563f;
+  border-radius: 10px;
+
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ms-header-text);
+
+  text-decoration: none;
+  text-align: left;
   cursor: pointer;
 }
 
-/* MANJI EKRANI */
+.ms-nav-links .ms-dropdown-item:hover {
+  background-color: var(--ms-header-light);
+  color: var(--ms-header-text);
+}
 
-@media (max-width: 991px) {
+.ms-nav-links .ms-dropdown-item.active {
+  background-color: var(--ms-header-light);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.ms-dropdown-divider {
+  height: 1px;
+  background-color: #d8bba7;
+  margin: 7px 5px;
+}
+
+.ms-auth-status {
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: var(--ms-header-text);
+}
+
+/* ========================================
+   PRISTUPAČNOST - FOKUS TIPKOVNICE
+======================================== */
+
+.main-header a:focus-visible,
+.main-header button:focus-visible {
+  outline: 3px solid #634332;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* ========================================
+   MOBILNI IZBORNIK
+======================================== */
+
+.ms-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+
+  background-color: var(--ms-header-white);
+  border: 1px solid var(--ms-header-accent);
+  border-radius: 12px;
+
+  color: var(--ms-header-text);
+  cursor: pointer;
+}
+
+.ms-menu-toggle .ms-nav-icon {
+  width: 26px;
+  height: 26px;
+}
+
+/* ========================================
+   TABLETI I MANJI EKRANI
+======================================== */
+
+@media (max-width: 1199px) {
+
   .ms-navbar {
     padding: 16px 0;
   }
 
-  .ms-brand-name {
-    font-size: 25px;
-  }
-
   .ms-menu-toggle {
-    display: block;
+    display: inline-flex;
+    flex-shrink: 0;
   }
 
   .ms-nav-links {
@@ -116,108 +362,142 @@
     top: 100%;
     left: 0;
     right: 0;
-    background: #fffaf6;
+
+    background-color: #fffaf5;
     padding: 24px;
+
     flex-direction: column;
     align-items: stretch;
-    gap: 20px;
-    box-shadow: 0 12px 20px rgba(121, 86, 63, 0.08);
+    gap: 10px;
+
+    max-height: 75vh;
+    overflow-y: auto;
+
+    border-bottom: 1px solid #d8bba7;
+    box-shadow: 0 12px 24px rgba(99, 67, 50, 0.12);
   }
 
   .ms-nav-links.ms-nav-open {
     display: flex;
   }
 
-  .ms-nav-links a {
-    font-size: 16px;
-    text-align: center;
+  .ms-nav-links > a {
+    font-size: 17px;
+    min-height: 46px;
+    padding: 12px;
   }
 
   .ms-nav-links .ms-cart-link {
+    justify-content: center;
+  }
+
+  .ms-account {
+    width: 100%;
+    padding-top: 14px;
+    margin-top: 5px;
+    border-top: 1px solid #d8bba7;
+  }
+
+  .ms-account-toggle {
+    width: 100%;
+    font-size: 17px;
+  }
+
+  .ms-account-dropdown {
+    position: static;
+    width: 100%;
+    min-width: 0;
+    margin-top: 12px;
+    box-shadow: none;
+  }
+
+  .ms-nav-links .ms-dropdown-item {
+    font-size: 17px;
+  }
+
+  .ms-auth-status {
     text-align: center;
+    padding: 12px;
   }
 }
 
-@media (max-width: 480px) {
-  .ms-brand-subtitle {
-    font-size: 9px;
-    letter-spacing: 0;
-  }
-
-  .ms-brand-name {
-    font-size: 23px;
-  }
-}
-/* RUKOPISNI LOGO MALI SVIJET */
-
-.ms-brand-name {
-  font-family: 'Allura', cursive;
-  font-size: 43px;
-  font-weight: 400;
-  line-height: 1.1;
-  letter-spacing: 0;
-  color: #8c6255;
-  text-transform: none;
-}
-
-/* PODNASLOV ISPOD LOGA */
-
-.ms-brand-subtitle {
-  font-family: 'Jost', sans-serif;
-  font-size: 10px;
-  font-weight: 300;
-  letter-spacing: 1px;
-  color: #a78b7e;
-}
-
-/* MANJI LOGO NA MOBITELU */
+/* ========================================
+   MOBILNI LOGOTIP
+======================================== */
 
 @media (max-width: 768px) {
-  .ms-brand-name {
-    font-size: 36px;
-  }
-}
 
-/* ISTAKNUTIJI RUKOPISNI LOGO */
-
-.ms-brand-name {
-  display: block;
-  font-family: 'Allura', cursive;
-  font-size: 54px;
-  font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0;
-  color: #865746;
-  text-transform: none;
-  text-shadow: 0 2px 8px rgba(134, 87, 70, 0.10);
-}
-
-@media (max-width: 768px) {
   .ms-brand-name {
     font-size: 43px;
   }
+
+  .ms-brand-subtitle {
+    font-size: 12px;
+  }
+
+  .ms-navbar-inner {
+    gap: 12px;
+  }
+
 }
 
-/* BROJ POKLONA U KOŠARICI */
+@media (max-width: 480px) {
 
-.ms-nav-links .ms-cart-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  .ms-brand {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .ms-brand-name {
+    font-size: 38px;
+  }
+
+  .ms-brand-subtitle {
+    font-size: 12px;
+    letter-spacing: 0;
+  }
+
+  .ms-nav-links {
+    padding: 18px;
+  }
+
 }
 
-.ms-cart-count {
-  display: inline-flex;
+/* ========================================
+   SMANJENO KRETANJE I ANIMACIJE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .main-header *,
+  .main-header *::before,
+  .main-header *::after {
+    transition: none;
+    animation: none;
+  }
+
+}
+/* POZICIONIRANJE LOGOTIPA I NAVIGACIJE */
+
+.main-header .ms-navbar-inner {
+  width: 100%;
+  max-width: 100%;
+  padding-left: 5%;
+  padding-right: 5%;
+  margin: 0;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  min-width: 24px;
-  height: 24px;
-  padding: 0 6px;
-  background-color: #b88f7c;
-  color: #ffffff;
-  border-radius: 50px;
-  font-family: 'Jost', sans-serif;
-  font-size: 12px;
-  font-weight: 400;
+  justify-content: space-between;
+}
+
+.main-header .ms-brand {
+  margin-right: auto;
+  text-align: left;
+}
+
+@media (max-width: 768px) {
+  .main-header .ms-navbar-inner {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
 }

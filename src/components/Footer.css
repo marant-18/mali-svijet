@@ -1,7 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Allura&family=Nunito+Sans:wght@300;400;500;600;700&display=swap');
 
 .ms-footer {
-  background: linear-gradient(145deg, #f8f0e9 0%, #f3e4da 100%);
+  background-color: #fbf5ef;
+  background-image: url("../../public/images/pozadina-swiper.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
   color: #79563f;
   font-family: 'Nunito Sans', sans-serif;
   border-top: 1px solid #ead6c8;

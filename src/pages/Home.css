@@ -738,3 +738,177 @@
     font-size: 65px;
   }
 }
+/* ========================================
+   MALI SVIJET - POVEZANE CAPPUCCINO POZADINE
+======================================== */
+
+.home-page {
+  background: #fbf1e9;
+}
+
+/* UVODNA SEKCIJA */
+
+.home-page .home-welcome {
+  background: linear-gradient(
+    180deg,
+    #fbf1e9 0%,
+    #f0e1d5 100%
+  );
+}
+
+/* STANDARD I PREMIUM PAKETI */
+
+.home-page .home-categories {
+  background: linear-gradient(
+    180deg,
+    #f0e1d5 0%,
+    #e8d3c3 100%
+  );
+}
+
+/* POKLON KOJI SE OTVARA POPUT CVIJETA */
+
+.home-page .home-story {
+  background: linear-gradient(
+    180deg,
+    #f0e1d5 0%,
+    #f5e8de 100%
+  );
+}
+
+/* ZA MAME */
+
+.home-page .home-moms {
+  background: linear-gradient(
+    180deg,
+    #f5e8de 0%,
+    #eddbcd 100%
+  );
+}
+
+/* ZAVRŠNA SEKCIJA */
+
+.home-page .home-final {
+  background: linear-gradient(
+    180deg,
+    #eddbcd 0%,
+    #fbf1e9 100%
+  );
+}
+
+/* ========================================
+   GRANČICE S DESNE STRANE
+======================================== */
+
+.home-page .home-welcome::before {
+  box-shadow: none;
+}
+
+.home-page .home-welcome .container::before,
+.home-page .home-welcome .container::after {
+  content: none;
+}
+
+.home-page .home-welcome {
+  background: linear-gradient(
+    180deg,
+    #fbf1e9 0%,
+    #f6e9df 100%
+  );
+}
+
+/* GORNJE GRANČICE - LIJEVO I DESNO */
+
+.home-page .home-welcome::before {
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 240px;
+
+  background-image:
+  url("../../public/images/grancica-gore.png"),
+  url("../../public/images/grancica-gore.png");
+  background-position:
+    top left,
+    top right;
+
+  background-size:
+    230px auto,
+    230px auto;
+
+  background-repeat: no-repeat;
+}
+
+/* DONJE GRANČICE - LIJEVO I DESNO */
+
+.home-page .home-welcome::after {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 240px;
+
+  background-image:
+  url("../../public/images/grancica-dolje.png"),
+  url("../../public/images/grancica-dolje.png");;
+
+  background-position:
+    bottom left,
+    bottom right;
+
+  background-size:
+    340px auto,
+    340px auto;
+
+  background-repeat: no-repeat;
+}
+
+/* NJEŽNO RAZDVAJANJE SEKCIJA */
+
+.home-page .home-categories {
+  background: linear-gradient(
+    180deg,
+    #efdfd2 0%,
+    #e8d3c3 100%
+  );
+
+  border-top: 1px solid #d8bba7;
+}
+
+/* PRILAGODBA ZA MOBITELE */
+
+@media (max-width: 768px) {
+
+  .home-page .home-welcome::before {
+    height: 150px;
+    background-size:
+      110px auto,
+      110px auto;
+    opacity: 0.55;
+  }
+
+  .home-page .home-welcome::after {
+    height: 150px;
+    background-size:
+      160px auto,
+      160px auto;
+    opacity: 0.55;
+  }
+
+}
+/* ========================================
+   SWIPER - CAPPUCCINO POZADINA
+======================================== */
+
+.home-page .swiper-paketi-sekcija {
+  background: linear-gradient(
+    180deg,
+    #f6e9df 0%,
+    #fbf3eb 50%,
+    #f6e9df 100%
+  );
+
+  border-top: 1px solid #d8bba7;
+  border-bottom: 1px solid #d8bba7;
+}

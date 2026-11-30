@@ -1,11 +1,55 @@
-
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import StrelicaPovratak from "../components/StrelicaPovratak";
 import "./Kosarica.css";
 
 const FORMSPREE_URL =
   "https://formspree.io/f/mwlolqvw";
+
+const POSTAVKE_API =
+  "https://front6.edukacija.online/backend/wp-json/wp/v2/ms_javne_postavke/806";
+
+async function dohvatiPostavke(signal) {
+  const response = await fetch(POSTAVKE_API, {
+    signal,
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    throw new Error(
+      "Trenutačno nije moguće učitati postavke dostave."
+    );
+  }
+
+  const data = await response.json();
+  const acf = data.acf;
+
+  if (
+    data.id !== 806 ||
+    data.status !== "publish" ||
+    !acf ||
+    typeof acf.cijena_dostave !== "number" ||
+    typeof acf.besplatna_dostava !== "number" ||
+    !Number.isFinite(acf.cijena_dostave) ||
+    !Number.isFinite(acf.besplatna_dostava) ||
+    acf.cijena_dostave < 0 ||
+    acf.besplatna_dostava < 0 ||
+    typeof acf.narucivanje_aktivno !== "boolean"
+  ) {
+    throw new Error(
+      "Postavke trgovine trenutačno nisu dostupne."
+    );
+  }
+
+  return {
+    cijena_dostave: acf.cijena_dostave,
+    besplatna_dostava: acf.besplatna_dostava,
+    obavijest_kupcima:
+      acf.obavijest_kupcima || "",
+    narucivanje_aktivno:
+      acf.narucivanje_aktivno,
+  };
+}
 
 function procitajKosaricu() {
   try {
@@ -36,6 +80,7 @@ function cijenaUBroj(cijena) {
 
   const zadnjiZarez = ocisceno.lastIndexOf(",");
   const zadnjaTocka = ocisceno.lastIndexOf(".");
+
   const pozicijaDecimale = Math.max(
     zadnjiZarez,
     zadnjaTocka
@@ -52,7 +97,9 @@ function cijenaUBroj(cijena) {
       pozicijaDecimale + 1
     );
 
-    broj = Number(cijeliDio + "." + decimalniDio);
+    broj = Number(
+      cijeliDio + "." + decimalniDio
+    );
   } else {
     broj = Number(ocisceno);
   }
@@ -68,6 +115,23 @@ const prazniPodaci = {
   postanskiBroj: "",
   grad: "",
   poruka: "",
+};
+
+const stilSazetka = {
+  background: "#fffaf5",
+  border: "1px solid #ead6c8",
+  borderRadius: "24px",
+  padding: "24px",
+  marginTop: "30px",
+  color: "#79563f",
+};
+
+const stilReda = {
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "center",
+  gap: "15px",
+  marginBottom: "12px",
 };
 
 function Kosarica() {
@@ -91,6 +155,50 @@ function Kosarica() {
 
   const [uspjesno, setUspjesno] =
     useState(false);
+
+  const [postavke, setPostavke] =
+    useState(null);
+
+  const [ucitavanjePostavki, setUcitavanjePostavki] =
+    useState(true);
+
+  const [greskaPostavki, setGreskaPostavki] =
+    useState("");
+
+  const [ponovniPokusaj, setPonovniPokusaj] =
+    useState(0);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function ucitaj() {
+      setUcitavanjePostavki(true);
+      setGreskaPostavki("");
+      setPostavke(null);
+
+      try {
+        const rezultat = await dohvatiPostavke(
+          controller.signal
+        );
+
+        if (!controller.signal.aborted) {
+          setPostavke(rezultat);
+        }
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setGreskaPostavki(error.message);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setUcitavanjePostavki(false);
+        }
+      }
+    }
+
+    ucitaj();
+
+    return () => controller.abort();
+  }, [ponovniPokusaj]);
 
   function spremiKosaricu(noveStavke) {
     setStavke(noveStavke);
@@ -177,10 +285,12 @@ function Kosarica() {
 
   const imaNeispravnihCijena = stavke.some(
     (stavka) =>
-      cijenaUBroj(stavka.cijena) === null
+      cijenaUBroj(stavka.cijena) === null ||
+      !Number.isSafeInteger(Number(stavka.kolicina)) ||
+      Number(stavka.kolicina) < 1
   );
 
-  const ukupno = stavke.reduce(
+  const meduzbrojCent = stavke.reduce(
     (zbroj, stavka) => {
       const cijena = cijenaUBroj(stavka.cijena);
 
@@ -188,20 +298,53 @@ function Kosarica() {
 
       return (
         zbroj +
-        cijena * stavka.kolicina
+        Math.round(cijena * 100) *
+          Number(stavka.kolicina)
       );
     },
     0
   );
 
+  const meduzbroj = meduzbrojCent / 100;
+
+  const pragCent = postavke
+    ? Math.round(postavke.besplatna_dostava * 100)
+    : 0;
+
+  const besplatnaDostava =
+    postavke !== null &&
+    meduzbrojCent >= pragCent;
+
+  const dostavaCent =
+    !postavke ||
+    stavke.length === 0 ||
+    besplatnaDostava
+      ? 0
+      : Math.round(postavke.cijena_dostave * 100);
+
+  const dostava = dostavaCent / 100;
+
+  const ukupno =
+    (meduzbrojCent + dostavaCent) / 100;
+
+  const doBesplatneDostave =
+    Math.max(0, pragCent - meduzbrojCent) / 100;
+
+  const napredak = pragCent > 0
+    ? Math.min(100, (meduzbrojCent / pragCent) * 100)
+    : 100;
+
+  const narucivanjeDopusteno =
+    !ucitavanjePostavki &&
+    !greskaPostavki &&
+    postavke?.narucivanje_aktivno === true &&
+    !imaNeispravnihCijena &&
+    stavke.length > 0;
+
   async function posaljiNarudzbu(e) {
     e.preventDefault();
 
-    if (
-      saljem ||
-      stavke.length === 0 ||
-      imaNeispravnihCijena
-    ) {
+    if (saljem || !narucivanjeDopusteno) {
       return;
     }
 
@@ -215,55 +358,86 @@ function Kosarica() {
     setSaljem(true);
     setGreska("");
 
-    const opisStavki = stavke
-      .map((stavka, index) => {
-        const opcije = Array.isArray(
-          stavka.odabraneOpcije
-        )
-          ? stavka.odabraneOpcije
-              .map((opcija) => opcija.naziv)
-              .join(", ")
-          : stavka.nazivOpcije || "";
-
-        const beba =
-          stavka.odabirBebe === "djevojcica"
-            ? "Za djevojčicu"
-            : stavka.odabirBebe === "djecak"
-            ? "Za dječaka"
-            : stavka.odabirBebe === "neutralno"
-            ? "Neutralno"
-            : "";
-
-        const naziv = String(stavka.naziv || "")
-          .replace(/<[^>]*>/g, "");
-
-        return [
-          `${index + 1}. ${naziv}`,
-          `Količina: ${stavka.kolicina}`,
-          `Cijena: ${stavka.cijena}`,
-          opcije ? `Odabrano: ${opcije}` : "",
-          beba ? `Varijanta: ${beba}` : "",
-        ]
-          .filter(Boolean)
-          .join("\n");
-      })
-      .join("\n\n");
-
-    const narudzba = {
-      _subject: "Nova narudžba - Mali svijet",
-      ime_i_prezime: podaci.ime.trim(),
-      email: podaci.email.trim(),
-      telefon: podaci.telefon.trim(),
-      adresa: podaci.adresa.trim(),
-      postanski_broj: podaci.postanskiBroj.trim(),
-      grad: podaci.grad.trim(),
-      poruka_uz_poklon: podaci.poruka.trim(),
-      proizvodi: opisStavki,
-      ukupna_cijena: formatCijene(ukupno),
-      privatnost_prihvacena: "Da",
-    };
-
     try {
+      // Provjera aktualnih postavki
+      // neposredno prije slanja narudžbe.
+
+      const aktualne = await dohvatiPostavke();
+
+      setPostavke(aktualne);
+      setGreskaPostavki("");
+
+      if (!aktualne.narucivanje_aktivno) {
+        throw new Error(
+          "Naručivanje je trenutačno pauzirano."
+        );
+      }
+
+      if (
+        aktualne.cijena_dostave !==
+          postavke.cijena_dostave ||
+        aktualne.besplatna_dostava !==
+          postavke.besplatna_dostava
+      ) {
+        throw new Error(
+          "Postavke dostave su promijenjene. " +
+          "Provjeri novi ukupni iznos i ponovno " +
+          "potvrdi narudžbu."
+        );
+      }
+
+      const opisStavki = stavke
+        .map((stavka, index) => {
+          const opcije = Array.isArray(
+            stavka.odabraneOpcije
+          )
+            ? stavka.odabraneOpcije
+                .map((opcija) => opcija.naziv)
+                .join(", ")
+            : stavka.nazivOpcije || "";
+
+          const beba =
+            stavka.odabirBebe === "djevojcica"
+              ? "Za djevojčicu"
+              : stavka.odabirBebe === "djecak"
+              ? "Za dječaka"
+              : stavka.odabirBebe === "neutralno"
+              ? "Neutralno"
+              : "";
+
+          const naziv = String(stavka.naziv || "")
+            .replace(/<[^>]*>/g, "");
+
+          return [
+            `${index + 1}. ${naziv}`,
+            `Količina: ${stavka.kolicina}`,
+            `Cijena: ${stavka.cijena}`,
+            opcije ? `Odabrano: ${opcije}` : "",
+            beba ? `Varijanta: ${beba}` : "",
+          ]
+            .filter(Boolean)
+            .join("\n");
+        })
+        .join("\n\n");
+
+      const narudzba = {
+        _subject: "Nova narudžba - Mali svijet",
+        ime_i_prezime: podaci.ime.trim(),
+        email: podaci.email.trim(),
+        telefon: podaci.telefon.trim(),
+        adresa: podaci.adresa.trim(),
+        postanski_broj: podaci.postanskiBroj.trim(),
+        grad: podaci.grad.trim(),
+        poruka_uz_poklon: podaci.poruka.trim(),
+        proizvodi: opisStavki,
+        meduzbroj: formatCijene(meduzbroj),
+        dostava: formatCijene(dostava),
+        besplatna_dostava:
+          dostavaCent === 0 ? "Da" : "Ne",
+        ukupna_cijena: formatCijene(ukupno),
+        privatnost_prihvacena: "Da",
+      };
+
       const response = await fetch(FORMSPREE_URL, {
         method: "POST",
         headers: {
@@ -364,11 +538,10 @@ function Kosarica() {
                 )}
 
                 <div className="kosarica-podaci">
-                  <h2
-                    dangerouslySetInnerHTML={{
-                      __html: stavka.naziv,
-                    }}
-                  />
+                  <h2>
+                    {String(stavka.naziv || "")
+                      .replace(/<[^>]*>/g, "")}
+                  </h2>
 
                   {Array.isArray(
                     stavka.odabraneOpcije
@@ -445,20 +618,174 @@ function Kosarica() {
             ))}
           </div>
 
-          <div className="kosarica-ukupno">
-            <span>Ukupno:</span>
+          {/* Učitavanje javnih postavki */}
 
-            <strong>
-              {imaNeispravnihCijena
-                ? "Potrebna provjera cijene"
-                : formatCijene(ukupno)}
-            </strong>
+          {ucitavanjePostavki && (
+            <p className="kosarica-napomena mt-4">
+              🌷 Učitavamo postavke dostave...
+            </p>
+          )}
+
+          {greskaPostavki && (
+            <div className="alert alert-warning mt-4">
+              <p>{greskaPostavki}</p>
+
+              <p>
+                Naručivanje će biti dostupno nakon
+                uspješnog učitavanja postavki.
+              </p>
+
+              <button
+                type="button"
+                className="btn btn-outline-secondary"
+                onClick={() =>
+                  setPonovniPokusaj(
+                    (prethodni) => prethodni + 1
+                  )
+                }
+              >
+                Pokušaj ponovno ♡
+              </button>
+            </div>
+          )}
+
+          {/* Dinamički sažetak košarice */}
+
+          <div style={stilSazetka}>
+            <h2
+              className="paket-detalji-podnaslov mb-4"
+            >
+              Sažetak tvoje narudžbe ♡
+            </h2>
+
+            <div style={stilReda}>
+              <span>Vrijednost proizvoda</span>
+
+              <strong>
+                {imaNeispravnihCijena
+                  ? "Potrebna provjera"
+                  : formatCijene(meduzbroj)}
+              </strong>
+            </div>
+
+            <div style={stilReda}>
+              <span>Dostava</span>
+
+              <strong>
+                {!postavke || imaNeispravnihCijena
+                  ? "—"
+                  : dostavaCent === 0
+                  ? "Besplatna ♡"
+                  : formatCijene(dostava)}
+              </strong>
+            </div>
+
+            {/* Traka besplatne dostave */}
+
+            {postavke && !imaNeispravnihCijena && (
+              <div className="mt-4 mb-4">
+                <div
+                  style={{
+                    height: "10px",
+                    backgroundColor: "#ead6c8",
+                    borderRadius: "20px",
+                    overflow: "hidden",
+                  }}
+                  role="progressbar"
+                  aria-label="Napredak do besplatne dostave"
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  aria-valuenow={Math.round(napredak)}
+                >
+                  <div
+                    style={{
+                      width: `${napredak}%`,
+                      height: "100%",
+                      backgroundColor: "#9ca58b",
+                      borderRadius: "20px",
+                      transition: "width 0.4s ease",
+                    }}
+                  />
+                </div>
+
+                <p
+                  className="text-center mt-3 mb-0"
+                  style={{
+                    fontSize: "0.95rem",
+                    color: "#79563f",
+                  }}
+                >
+                  {dostavaCent === 0
+                    ? "🎁 Ostvarena je besplatna dostava! ♡"
+                    : `Još samo ${formatCijene(
+                        doBesplatneDostave
+                      )} do besplatne dostave! ♡`}
+                </p>
+              </div>
+            )}
+
+            <hr />
+
+            <div className="kosarica-ukupno">
+              <span>Ukupno:</span>
+
+              <strong>
+                {imaNeispravnihCijena
+                  ? "Potrebna provjera cijene"
+                  : !postavke
+                  ? "—"
+                  : formatCijene(ukupno)}
+              </strong>
+            </div>
+
+            {/* Obavijest kupcima iz WordPressa */}
+
+            {postavke?.obavijest_kupcima && (
+              <div
+                className="mt-4"
+                style={{
+                  backgroundColor: "#f5e6df",
+                  borderRadius: "16px",
+                  padding: "18px",
+                  textAlign: "center",
+                  whiteSpace: "pre-line",
+                  lineHeight: "1.7",
+                }}
+              >
+                💌 {postavke.obavijest_kupcima}
+              </div>
+            )}
           </div>
+
+          {/* Status naručivanja */}
+
+          {postavke &&
+            !postavke.narucivanje_aktivno && (
+              <div
+                className="mt-4 text-center"
+                style={{
+                  backgroundColor: "#f5e6df",
+                  color: "#79563f",
+                  borderRadius: "20px",
+                  padding: "24px",
+                }}
+              >
+                <h3>
+                  🌷 Mala pauza u našem Malom svijetu
+                </h3>
+
+                <p className="mb-0">
+                  Naručivanje je trenutačno pauzirano.
+                  Hvala ti na strpljenju i razumijevanju.
+                  Vidimo se uskoro! ♡
+                </p>
+              </div>
+            )}
 
           {imaNeispravnihCijena && (
             <p className="kosarica-napomena">
-              Jedan od paketa ima neodređenu
-              cijenu. Ukloni staru stavku i
+              Jedan od paketa ima neispravnu cijenu
+              ili količinu. Ukloni staru stavku i
               ponovno dodaj paket.
             </p>
           )}
@@ -468,7 +795,15 @@ function Kosarica() {
               <button
                 type="button"
                 className="kosarica-gumb"
-                disabled={imaNeispravnihCijena}
+                disabled={!narucivanjeDopusteno}
+                style={{
+                  opacity: narucivanjeDopusteno
+                    ? 1
+                    : 0.5,
+                  cursor: narucivanjeDopusteno
+                    ? "pointer"
+                    : "not-allowed",
+                }}
                 onClick={() => {
                   setGreska("");
                   setPrikaziObrazac(true);
@@ -508,6 +843,7 @@ function Kosarica() {
                     maxLength="120"
                     autoComplete="name"
                     value={podaci.ime}
+                    disabled={saljem}
                     onChange={(e) =>
                       promijeniPodatak(
                         "ime",
@@ -532,6 +868,7 @@ function Kosarica() {
                     required
                     autoComplete="email"
                     value={podaci.email}
+                    disabled={saljem}
                     onChange={(e) =>
                       promijeniPodatak(
                         "email",
@@ -557,6 +894,7 @@ function Kosarica() {
                     maxLength="30"
                     autoComplete="tel"
                     value={podaci.telefon}
+                    disabled={saljem}
                     onChange={(e) =>
                       promijeniPodatak(
                         "telefon",
@@ -581,6 +919,7 @@ function Kosarica() {
                     required
                     autoComplete="street-address"
                     value={podaci.adresa}
+                    disabled={saljem}
                     onChange={(e) =>
                       promijeniPodatak(
                         "adresa",
@@ -606,6 +945,7 @@ function Kosarica() {
                     maxLength="12"
                     autoComplete="postal-code"
                     value={podaci.postanskiBroj}
+                    disabled={saljem}
                     onChange={(e) =>
                       promijeniPodatak(
                         "postanskiBroj",
@@ -630,6 +970,7 @@ function Kosarica() {
                     required
                     autoComplete="address-level2"
                     value={podaci.grad}
+                    disabled={saljem}
                     onChange={(e) =>
                       promijeniPodatak(
                         "grad",
@@ -654,6 +995,7 @@ function Kosarica() {
                     maxLength="1000"
                     placeholder="Napiši poruku koju želiš priložiti poklonu..."
                     value={podaci.poruka}
+                    disabled={saljem}
                     onChange={(e) =>
                       promijeniPodatak(
                         "poruka",
@@ -669,6 +1011,7 @@ function Kosarica() {
                       type="checkbox"
                       required
                       checked={privatnost}
+                      disabled={saljem}
                       onChange={(e) =>
                         setPrivatnost(
                           e.target.checked
@@ -698,8 +1041,14 @@ function Kosarica() {
                     className="kosarica-gumb"
                     disabled={
                       saljem ||
-                      imaNeispravnihCijena
+                      !narucivanjeDopusteno
                     }
+                    style={{
+                      opacity:
+                        saljem || !narucivanjeDopusteno
+                          ? 0.5
+                          : 1,
+                    }}
                   >
                     {saljem
                       ? "Šaljem narudžbu..."
@@ -708,14 +1057,14 @@ function Kosarica() {
 
                   <button
                     type="button"
-                    className="btn btn-outline-secondary"
+                    className="kosarica-gumb-natrag"
                     disabled={saljem}
                     onClick={() => {
                       setPrikaziObrazac(false);
                       setGreska("");
                     }}
                   >
-                    Natrag na košaricu
+                    ← Natrag na košaricu ♡
                   </button>
                 </div>
               </form>

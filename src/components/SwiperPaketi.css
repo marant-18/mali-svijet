@@ -5,24 +5,20 @@
 
 /* CIJELA SEKCIJA */
 
+/* =================================
+   MALI SVIJET - AKVARELNA POZADINA
+   ================================= */
+
 .swiper-paketi-sekcija {
-  background:
-    radial-gradient(
-      circle at 5% 20%,
-      rgba(190, 195, 166, 0.14),
-      transparent 28%
-    ),
-    radial-gradient(
-      circle at 95% 80%,
-      rgba(232, 194, 187, 0.18),
-      transparent 30%
-    ),
-    #fbf5ef;
+  background-color: #fbf5ef;
+  background-image: url("../../public/images/pozadina-swiper.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 
   padding: 85px 0;
   overflow: hidden;
 }
-
 /* NASLOV I UVOD */
 
 .swiper-paketi-uvod {
@@ -68,11 +64,9 @@
 }
 
 /* SWIPER */
-
 .swiper-paketi {
-  padding: 12px 52px 58px;
+  padding: 12px 44px 58px;
 }
-
 .swiper-paketi .swiper-slide {
   height: auto;
 }
@@ -370,5 +364,48 @@
 @media (prefers-reduced-motion: reduce) {
   .swiper-paket-slika-link::after {
     transition: none;
+  }
+}
+/* =================================
+   MALI SVIJET - FOTOGRAFIJE OBLACICI
+   ================================= */
+
+.swiper-paket-slika-link {
+  position: relative;
+  height: 290px;
+  margin: 14px 14px 0;
+  overflow: visible;
+  background: transparent;
+}
+
+/* Njezni bijeli rub oko oblaka */
+
+.swiper-paket-slika-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fffdfa;
+
+  clip-path: url(#mali-svijet-oblak);
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+/* Fotografija poprima oblik oblaka */
+
+.swiper-paket-slika {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+  clip-path: url(#mali-svijet-oblak);
+}
+
+/* Oblacic i na mobitelu */
+
+@media (max-width: 575px) {
+  .swiper-paket-slika-link {
+    height: 250px;
+    margin: 12px 12px 0;
   }
 }

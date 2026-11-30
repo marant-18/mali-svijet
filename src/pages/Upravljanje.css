@@ -1,0 +1,97 @@
+/* MALI SVIJET - UPRAVLJACKA PLOCA */
+
+.upravljanje-stranica {
+  background-color: #fbf5ef;
+  background-image: url("../../public/images/pozadina-swiper.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  min-height: 80vh;
+}
+
+.upravljanje-stranica h1 {
+  font-family: Georgia, serif;
+  color: #79563f;
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.upravljanje-stranica p {
+  color: #654b3d;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.upravljanje-stranica .card {
+  background: rgba(255, 253, 250, 0.92);
+  border: 1px solid #ead6c8;
+  border-radius: 24px;
+  box-shadow: 0 8px 24px rgba(121, 86, 63, 0.08);
+}
+
+.upravljanje-stranica .card h2 {
+  color: #865746;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.upravljanje-stranica .card a {
+  color: #8b725d;
+  font-weight: 700;
+}
+
+.upravljanje-stranica .card span {
+  color: #a78b7e;
+  font-style: italic;
+}
+
+/* TABLICA POKLON-PAKETA */
+
+.upravljanje-stranica section h2 {
+  color: #79563f;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.upravljanje-stranica .table-responsive {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid #ead6c8;
+  box-shadow: 0 8px 24px rgba(121, 86, 63, 0.08);
+}
+
+.upravljanje-stranica .table {
+  margin-bottom: 0;
+  --bs-table-bg: #fffdfa;
+  --bs-table-color: #654b3d;
+  --bs-table-border-color: #ead6c8;
+  --bs-table-hover-bg: #f9eee8;
+  --bs-table-hover-color: #654b3d;
+}
+
+.upravljanje-stranica .table thead th {
+  background-color: #ead6c8;
+  color: #79563f;
+  font-weight: 700;
+  padding: 18px;
+  border-color: #ead6c8;
+}
+
+.upravljanje-stranica .table tbody td {
+  padding: 16px 18px;
+  vertical-align: middle;
+  font-weight: 600;
+}
+
+.upravljanje-stranica .table a {
+  color: #865746;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.upravljanje-stranica .table a:hover {
+  color: #b88f7c;
+  text-decoration: underline;
+}

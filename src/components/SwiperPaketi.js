@@ -62,7 +62,38 @@ function SwiperPaketi() {
     return () => controller.abort();
   }, []);
 
-  return (
+ return (
+  <>
+    <svg
+      width="0"
+      height="0"
+      aria-hidden="true"
+      focusable="false"
+      style={{ position: "absolute" }}
+    >
+      <defs>
+        <clipPath
+          id="mali-svijet-oblak"
+          clipPathUnits="objectBoundingBox"
+        >
+          <path
+            d="
+              M 0.18 0.30
+              C 0.18 0.16, 0.30 0.10, 0.39 0.17
+              C 0.45 0.02, 0.65 0.02, 0.71 0.17
+              C 0.83 0.12, 0.93 0.23, 0.90 0.35
+              C 1.03 0.43, 1.01 0.66, 0.88 0.72
+              C 0.85 0.89, 0.69 0.94, 0.58 0.84
+              C 0.49 0.98, 0.33 0.94, 0.27 0.83
+              C 0.11 0.89, 0.01 0.76, 0.05 0.62
+              C -0.02 0.49, 0.05 0.33, 0.18 0.30
+              Z
+            "
+          />
+        </clipPath>
+      </defs>
+    </svg>
+
     <section className="swiper-paketi-sekcija">
       <div className="container">
 
@@ -225,8 +256,8 @@ function SwiperPaketi() {
         </div>
 
       </div>
-    </section>
+        </section>
+  </>
   );
 }
-
 export default SwiperPaketi;

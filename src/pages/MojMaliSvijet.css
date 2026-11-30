@@ -1,0 +1,313 @@
+
+/* MOJ MALI SVIJET - KORISNIČKI DASHBOARD */
+
+.moj-svijet {
+  min-height: 80vh;
+  color: #79563f;
+}
+
+/* DOBRODOŠLICA */
+
+.ms-dobrodoslica {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 24px;
+  background-color: #fffaf5;
+  border: 1px solid #ead6c8;
+  border-radius: 28px;
+  padding: 36px;
+}
+
+.ms-mali-naslov {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #a78b7e;
+}
+
+.ms-dobrodoslica h1 {
+  font-family: 'Allura', cursive;
+  font-size: 64px;
+  font-weight: 400;
+  color: #865746;
+  margin: 12px 0;
+}
+
+.ms-dobrodoslica h2 {
+  font-size: 23px;
+  color: #79563f;
+}
+
+.ms-dobrodoslica p {
+  color: #967565;
+  margin-bottom: 0;
+}
+
+/* GUMBI */
+
+.ms-dashboard-gumb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #b88f7c;
+  color: #ffffff;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.ms-dashboard-gumb:hover {
+  background-color: #a77d6a;
+  color: #ffffff;
+}
+
+/* STATISTIČKE KARTICE */
+
+.ms-statistika {
+  text-align: center;
+  padding: 30px 20px;
+  background-color: #fffaf5;
+}
+
+.ms-statistika-ikona {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.ms-statistika h2 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.ms-statistika strong {
+  font-size: 36px;
+  font-weight: 600;
+  color: #865746;
+}
+
+.ms-statistika p {
+  font-size: 13px;
+  color: #967565;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+/* GRAFIKONI */
+
+.ms-grafikon {
+  background-color: #fffaf5;
+}
+
+.ms-grafikon h2,
+.ms-profil h2 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.ms-grafikon p,
+.ms-profil p {
+  color: #967565;
+  font-size: 14px;
+}
+
+/* KRUŽNI GRAFIKON */
+
+.ms-kruzni-red {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 20px 0;
+}
+
+.ms-kruzni-grafikon {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ms-sredina-grafikona {
+  width: 125px;
+  height: 125px;
+  background-color: #fffaf5;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ms-sredina-grafikona strong {
+  font-size: 35px;
+  color: #79563f;
+}
+
+.ms-sredina-grafikona span {
+  color: #967565;
+  font-size: 13px;
+}
+
+/* LEGENDA */
+
+.ms-legenda {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.ms-legenda div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.ms-legenda div span {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border-radius: 5px;
+}
+
+/* STUPČASTI GRAFIKON */
+
+.ms-stupcasti-grafikon {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px 0;
+}
+
+.ms-stupac-naslov {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.ms-stupac-pozadina {
+  height: 18px;
+  border-radius: 20px;
+  background-color: #f0e5dc;
+  overflow: hidden;
+}
+
+.ms-stupac {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+/* MOJ PROFIL */
+
+.ms-profil {
+  background-color: #fffaf5;
+}
+
+.ms-profil-podatak {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 14px 0;
+  border-bottom: 1px solid #ead6c8;
+}
+
+.ms-profil-podatak:last-child {
+  border-bottom: none;
+}
+
+.ms-profil-podatak span {
+  font-size: 13px;
+  color: #967565;
+}
+
+.ms-profil-podatak strong {
+  font-size: 16px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+/* MOJE NARUDŽBE */
+
+.ms-prazne-narudzbe {
+  text-align: center;
+  background-color: #f8eee7;
+  border-radius: 20px;
+  padding: 28px 20px;
+  margin-top: 10px;
+}
+
+.ms-prazne-narudzbe > span {
+  display: block;
+  font-size: 45px;
+  color: #b88f7c;
+}
+
+.ms-prazne-narudzbe h3 {
+  font-size: 19px;
+}
+
+.ms-prazne-narudzbe p {
+  margin-bottom: 20px;
+}
+
+/* ZAVRŠNI DIO */
+
+.ms-dashboard-zavrsetak {
+  text-align: center;
+  background-color: #f4e5db;
+  border: 1px solid #ead6c8;
+  border-radius: 28px;
+  padding: 35px 20px;
+}
+
+.ms-dashboard-zavrsetak h2 {
+  font-family: 'Allura', cursive;
+  font-size: 42px;
+  font-weight: 400;
+  color: #865746;
+}
+
+.ms-dashboard-zavrsetak p {
+  color: #967565;
+}
+
+/* MOBILNI PRIKAZ */
+
+@media (max-width: 768px) {
+
+  .ms-dobrodoslica {
+    padding: 25px;
+  }
+
+  .ms-dobrodoslica h1 {
+    font-size: 46px;
+  }
+
+  .ms-dobrodoslica h2 {
+    font-size: 20px;
+  }
+
+  .ms-statistika strong {
+    font-size: 30px;
+  }
+
+  .ms-kruzni-red {
+    gap: 20px;
+  }
+
+  .ms-dashboard-zavrsetak h2 {
+    font-size: 35px;
+  }
+}
